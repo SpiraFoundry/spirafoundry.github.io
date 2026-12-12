@@ -22,6 +22,11 @@ class ProjectCard extends StatelessComponent {
           ProjectIcon(project: project),
           div(classes: 'project-names', [
             h3(classes: 't-headline-md project-names__title', [.text(project.name)]),
+            if (project.initialReleaseDate case final releaseDate?)
+              span(classes: 'project-release-meta t-label-sm', [
+                const MaterialIcon('calendar_today', size: 12),
+                span([.text('Initial Release · $releaseDate')]),
+              ]),
           ]),
         ]),
         p(classes: 't-body-md project-description', [.text(project.description)]),
@@ -30,16 +35,29 @@ class ProjectCard extends StatelessComponent {
         ]),
       ]),
       div(classes: 'project-card__footer', [
-        a(
-          classes: 'card-link-muted t-label-md',
-          href: project.repoUrl,
-          target: Target.blank,
-          attributes: const {'rel': 'noopener noreferrer'},
-          [
-            const MaterialIcon('code', size: 16),
-            span([.text('GitHub Repo')]),
-          ],
-        ),
+        div(classes: 'project-card__footer-right', [
+          if (project.storeUrl case final storeUrl?)
+            a(
+              classes: 'card-link-cyan t-label-md',
+              href: storeUrl,
+              target: Target.blank,
+              attributes: const {'rel': 'noopener noreferrer'},
+              [
+                const MaterialIcon('storefront', size: 16),
+                span([.text(project.storeLabel)]),
+              ],
+            ),
+          a(
+            classes: 'card-link-muted t-label-md',
+            href: project.repoUrl,
+            target: Target.blank,
+            attributes: const {'rel': 'noopener noreferrer'},
+            [
+              const MaterialIcon('code', size: 16),
+              span([.text('GitHub Repo')]),
+            ],
+          ),
+        ]),
         div(classes: 'project-card__footer-right', [
           if (project.privacyPolicyPath case final policyPath?)
             Link(

@@ -60,9 +60,25 @@ class _ProjectsPageState extends State<ProjectsPage> {
                           .text(project.statusLabel),
                         ]),
                       ]),
+                      if (project.initialReleaseDate case final releaseDate?)
+                        span(classes: 'project-release-meta t-label-sm', [
+                          const MaterialIcon('calendar_today', size: 12),
+                          span([.text('Initial Release · $releaseDate')]),
+                        ]),
                     ]),
                   ]),
                   div(classes: 'project-showcase-actions', [
+                    if (project.storeUrl case final storeUrl?)
+                      a(
+                        classes: 'btn-primary-glow t-label-md',
+                        href: storeUrl,
+                        target: Target.blank,
+                        attributes: const {'rel': 'noopener noreferrer'},
+                        [
+                          const MaterialIcon('storefront', size: 16),
+                          span([.text(project.storeLabel)]),
+                        ],
+                      ),
                     a(
                       classes: 'btn-ghost t-label-md',
                       href: project.repoUrl,
