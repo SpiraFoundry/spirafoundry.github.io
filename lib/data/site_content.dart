@@ -139,7 +139,7 @@ abstract final class SiteContent {
       tags: ['Flutter', 'Offline-First', 'Windows'],
       repoUrl: orgGithubUrl,
       storeUrl: 'https://apps.microsoft.com/detail/9nj11rbpbjh7?ocid=webpdpshare',
-      initialReleaseDate: 'November 22, 2026',
+      initialReleaseDate: 'November 25, 2026',
       categories: [ProjectCategory.all, ProjectCategory.gaming],
       detailsPath: '/projects',
       supportEmail: cainsCodexSupportEmail,

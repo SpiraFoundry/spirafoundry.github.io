@@ -22,11 +22,6 @@ class ProjectCard extends StatelessComponent {
           ProjectIcon(project: project),
           div(classes: 'project-names', [
             h3(classes: 't-headline-md project-names__title', [.text(project.name)]),
-            if (project.initialReleaseDate case final releaseDate?)
-              span(classes: 'project-release-meta t-label-sm', [
-                const MaterialIcon('calendar_today', size: 12),
-                span([.text('Initial Release · $releaseDate')]),
-              ]),
           ]),
         ]),
         p(classes: 't-body-md project-description', [.text(project.description)]),
