@@ -22,11 +22,11 @@ Built with [Dart](https://dart.dev) and [Jaspr](https://jaspr.site) (`static` mo
 
 ### Prerequisites
 
-- Dart SDK `^3.13.0`
+- Dart SDK `^3.14.0`
 - Jaspr CLI:
 
 ```sh
-dart pub global activate jaspr_cli 0.23.5
+dart pub global activate jaspr_cli 0.24.0-beta.3
 ```
 
 ### Run Locally
