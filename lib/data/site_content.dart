@@ -50,6 +50,9 @@ class ProjectEntry {
     required this.description,
     required this.tags,
     required this.repoUrl,
+    this.storeUrl,
+    this.storeLabel = 'Microsoft Store',
+    this.initialReleaseDate,
     required this.categories,
     this.detailsPath = '/projects',
     this.supportEmail,
@@ -68,6 +71,9 @@ class ProjectEntry {
   final String description;
   final List<String> tags;
   final String repoUrl;
+  final String? storeUrl;
+  final String storeLabel;
+  final String? initialReleaseDate;
   final List<ProjectCategory> categories;
   final String detailsPath;
   final String? supportEmail;
@@ -125,12 +131,15 @@ abstract final class SiteContent {
     ProjectEntry(
       name: "Cain's Codex",
       slug: 'spira-foundry/cains-codex',
-      statusLabel: 'Coming Soon',
-      statusBadgeClass: 'status-badge--beta',
+      statusLabel: 'Live',
+      statusBadgeClass: 'status-badge--active',
       icon: 'auto_awesome',
-      description: 'An upcoming companion application currently in development. More details coming soon.',
-      tags: ['Coming Soon', 'macOS · Windows'],
+      iconImageSrc: 'images/cains-codex-logo/cains-codex-icon.png',
+      description: 'An offline-first D2R companion with rune tracking capabilities.',
+      tags: ['Flutter', 'Offline-First', 'Windows'],
       repoUrl: orgGithubUrl,
+      storeUrl: 'https://apps.microsoft.com/detail/9nj11rbpbjh7?ocid=webpdpshare',
+      initialReleaseDate: 'November 22, 2026',
       categories: [ProjectCategory.all, ProjectCategory.gaming],
       detailsPath: '/projects',
       supportEmail: cainsCodexSupportEmail,
@@ -139,11 +148,83 @@ abstract final class SiteContent {
       disclaimer: "Copyright © 2026 Adam M. All Rights Reserved. Cain's Codex is an unofficial fan-made companion application and is not affiliated with, endorsed, or sponsored by Blizzard Entertainment, Inc. Diablo II and Diablo II: Resurrected are trademarks or registered trademarks of Blizzard Entertainment, Inc.",
       slides: [
         ProjectSlide(
-          tag: 'COMING SOON',
-          title: 'Preview & Feature Showcase',
-          captionTitle: 'Preview Details',
-          description: "Screenshots and full feature details for Cain's Codex will be published here closer to launch.",
-          features: [],
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-1.png',
+          tag: 'SCREENSHOT 01 // PROGRESS DASHBOARD',
+          title: 'Progress Dashboard & Health Globe',
+          description: 'Track all runewords with an ARPG-style health globe progress indicator, collapsible category breakdowns, and interactive completion badges that deduct required runes straight from your stash.',
+          features: [
+            'ARPG-style health globe progress indicator with overall completion percentage',
+            'Collapsible Armor, Helms, Weapons, and Shields category checklists',
+            'Interactive completion badges that deduct required runes from your stash',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-2.png',
+          tag: 'SCREENSHOT 02 // RUNE STASH & ENGINE',
+          title: 'Rune Stash & Craftability Engine',
+          description:
+              'Track your rune stash with real-time runeword craftability and optional Horadric Cube simulation.',
+          features: [
+            '33-rune El–Zod grid: hover/long-press tooltips, tap +1, right-click -1, or 0–99 entry',
+            'Instant Craftable, Within Reach, and Out of Reach status',
+            'Optional Cube Up simulation & filters by category, sockets, tier, and mode',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-3.png',
+          tag: 'SCREENSHOT 03 // WISHLIST & SHOPPING',
+          title: 'Wishlist & Rune Deficit Aggregation',
+          description: 'Star target runewords to aggregate needed, owned, cubed, and deficit rune totals across multiple planned builds, spotlighting overlapping rune bottlenecks.',
+          features: [
+            'Star target runewords to aggregate Needed, Owned, Cubed, and Deficit counts',
+            'Detects overlapping rune bottlenecks across multiple wishlisted targets',
+            'Auto-saved locally on device',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-4.png',
+          tag: 'SCREENSHOT 04 // SMART PLANNER',
+          title: 'Smart Planner & Required Cubing Checklist',
+          description: 'Follow a step-by-step Required Cubing Checklist grouped into direct builds, low-tier cubing, and high-tier cubing alongside ready-to-craft recommendations.',
+          features: [
+            'Step-by-step Required Cubing Checklist: direct builds, low-tier, and high-tier steps',
+            'Socket-by-socket status indicators showing owned, cubed, or missing runes',
+            'Surfaces Budget through Luxury tier recipes craftable from your current stash',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-5.png',
+          tag: 'SCREENSHOT 05 // OFFLINE SEARCH',
+          title: 'Offline Runeword & Modifier Search',
+          description: 'Search all runewords offline by runeword name, individual rune, contiguous rune sequence, or magic attribute and modifier keywords.',
+          features: [
+            'Instant search by name, rune, contiguous rune sequence (e.g. jahithber), or modifier',
+            'Offline database',
+            'Direct drill-down into dedicated runeword detail views',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-6.png',
+          tag: 'SCREENSHOT 06 // DETAIL INSPECTOR',
+          title: 'Runeword Detail View',
+          description:
+              'Inspect dedicated runeword views showing eligible base items and providing the runeword attributes.',
+          features: [
+            'Clear runeword detail layout',
+            'Socket-by-socket owned, cubed, and missing rune recipe breakdown',
+            'Provides the runeword attributes and socket base types',
+          ],
+        ),
+        ProjectSlide(
+          imageSrc: 'images/cains-codex-screenshots/Screenshot-7.png',
+          tag: 'SCREENSHOT 07 // THEMES & ERGONOMICS',
+          title: 'Codex & Classic Themes + Shortcuts Guide',
+          description: 'Switch between Codex and Classic themes, customize shortcuts, and open the in-app guide.',
+          features: [
+            'Selectable Codex (dark charcoal/ember) & Classic (procedural granite bevel) themes',
+            'Responsive navigation layout that adapts cleanly to any window size',
+            'Customizable keyboard shortcuts & in-app guide (F1, Ctrl + /)',
+          ],
         ),
       ],
     ),

@@ -25,10 +25,10 @@ jobs:
       - name: Setup Dart SDK
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: '3.13.7'
+          sdk: '3.14.0'
 
       - name: Install Jaspr CLI
-        run: dart pub global activate jaspr_cli 0.23.5
+        run: dart pub global activate jaspr_cli 0.24.0-beta.3
 
       - name: Add pub-cache bin to PATH
         run: echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH

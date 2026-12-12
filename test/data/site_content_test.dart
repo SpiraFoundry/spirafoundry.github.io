@@ -39,6 +39,13 @@ void main() {
         expect(project.description.trim(), isNotEmpty);
         expect(project.tags, isNotEmpty);
         expect(project.repoUrl, startsWith('https://'));
+        if (project.storeUrl case final storeUrl?) {
+          expect(storeUrl, startsWith('https://'));
+          expect(project.storeLabel.trim(), isNotEmpty);
+        }
+        if (project.initialReleaseDate case final releaseDate?) {
+          expect(releaseDate.trim(), isNotEmpty);
+        }
         expect(project.detailsPath, startsWith('/'));
         expect(project.categories, contains(ProjectCategory.all));
         expect(project.categories.length, greaterThan(1));
