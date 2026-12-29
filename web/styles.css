@@ -1186,14 +1186,20 @@ h1, h2, h3, h4, p {
 .carousel-shell {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   padding: var(--space-sm) 0;
+}
+
+@media (min-width: 768px) {
+  .carousel-shell {
+    gap: var(--space-lg);
+  }
 }
 
 .carousel-viewport {
   position: relative;
   width: 100%;
-  min-height: 18rem;
+  aspect-ratio: 16 / 10;
   display: flex;
   flex-direction: column;
   border-radius: 1rem;
@@ -1203,24 +1209,63 @@ h1, h2, h3, h4, p {
   box-shadow: inset 0 0 40px rgba(0, 240, 255, 0.04);
 }
 
-@media (min-width: 768px) {
-  .carousel-viewport {
-    aspect-ratio: 16 / 10;
-  }
+.carousel-viewport--has-placeholder {
+  min-height: 18rem;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .carousel-image {
   width: 100%;
-  flex: 1;
+  height: 100%;
   min-height: 0;
-  padding: var(--space-md);
+  padding: var(--space-sm);
   object-fit: contain;
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 768px) {
+  .carousel-image {
+    padding: var(--space-md);
+  }
 }
 
 .carousel-placeholder {
   position: relative;
   width: 100%;
+  height: 100%;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -1286,6 +1331,7 @@ h1, h2, h3, h4, p {
 }
 
 .carousel-arrow {
+  display: none;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -1296,7 +1342,6 @@ h1, h2, h3, h4, p {
   background: rgba(16, 19, 31, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--primary);
-  display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
@@ -1318,6 +1363,7 @@ h1, h2, h3, h4, p {
 }
 
 .carousel-counter {
+  display: none;
   position: absolute;
   bottom: 0.9rem;
   right: 1rem;
@@ -1329,14 +1375,83 @@ h1, h2, h3, h4, p {
   z-index: 2;
 }
 
-.carousel-dots-row {
+.carousel-mobile-controls {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.carousel-mobile-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 19, 31, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+.carousel-mobile-btn:active {
+  transform: scale(0.95);
+  border-color: rgba(0, 240, 255, 0.45);
+  background: rgba(29, 31, 44, 0.95);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+}
+
+.carousel-mobile-counter {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(16, 19, 31, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--primary-fixed);
+}
+
+@media (min-width: 768px) {
+  .carousel-arrow {
+    display: flex;
+  }
+
+  .carousel-counter {
+    display: block;
+  }
+
+  .carousel-mobile-controls {
+    display: none;
+  }
+}
+
+.carousel-dots-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+}
+
+@media (min-width: 768px) {
+  .carousel-dots-row {
+    gap: 0.25rem;
+  }
 }
 
 .carousel-dot {
+  padding: 0.65rem 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  touch-action: manipulation;
+}
+
+.carousel-dot__indicator {
+  display: block;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 9999px;
@@ -1345,7 +1460,7 @@ h1, h2, h3, h4, p {
   transition: width 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
 }
 
-.carousel-dot.is-active {
+.carousel-dot.is-active .carousel-dot__indicator {
   width: 1.75rem;
   background: var(--primary-container);
   border-color: var(--primary-container);
