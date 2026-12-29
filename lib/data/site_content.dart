@@ -150,8 +150,9 @@ abstract final class SiteContent {
         ProjectSlide(
           imageSrc: 'images/cains-codex-screenshots/Screenshot-1.png',
           tag: 'SCREENSHOT 01 // PROGRESS DASHBOARD',
-          title: 'Progress Dashboard & Health Globe',
-          description: 'Track all runewords with an ARPG-style health globe progress indicator, collapsible category breakdowns, and interactive completion badges that deduct required runes straight from your stash.',
+          title: 'Progress Dashboard',
+          description:
+              'Track your runeword progress with a dashboard, category breakdowns, and completion check marks.',
           features: [
             'ARPG-style health globe progress indicator with overall completion percentage',
             'Collapsible Armor, Helms, Weapons, and Shields category checklists',
@@ -161,9 +162,8 @@ abstract final class SiteContent {
         ProjectSlide(
           imageSrc: 'images/cains-codex-screenshots/Screenshot-2.png',
           tag: 'SCREENSHOT 02 // RUNE STASH & ENGINE',
-          title: 'Rune Stash & Craftability Engine',
-          description:
-              'Track your rune stash with real-time runeword craftability and optional Horadric Cube simulation.',
+          title: 'Rune Stash & Craftability Calculator',
+          description: 'Track your rune stash with real-time runeword craftability.',
           features: [
             '33-rune El–Zod grid: hover/long-press tooltips, tap +1, right-click -1, or 0–99 entry',
             'Instant Craftable, Within Reach, and Out of Reach status',
@@ -178,7 +178,6 @@ abstract final class SiteContent {
           features: [
             'Star target runewords to aggregate Needed, Owned, Cubed, and Deficit counts',
             'Detects overlapping rune bottlenecks across multiple wishlisted targets',
-            'Auto-saved locally on device',
           ],
         ),
         ProjectSlide(
@@ -189,28 +188,26 @@ abstract final class SiteContent {
           features: [
             'Step-by-step Required Cubing Checklist: direct builds, low-tier, and high-tier steps',
             'Socket-by-socket status indicators showing owned, cubed, or missing runes',
-            'Surfaces Budget through Luxury tier recipes craftable from your current stash',
+            'Surfaces recipes craftable from your current stash',
           ],
         ),
         ProjectSlide(
           imageSrc: 'images/cains-codex-screenshots/Screenshot-5.png',
           tag: 'SCREENSHOT 05 // OFFLINE SEARCH',
-          title: 'Offline Runeword & Modifier Search',
-          description: 'Search all runewords offline by runeword name, individual rune, contiguous rune sequence, or magic attribute and modifier keywords.',
+          title: 'Item Search & Filters',
+          description: 'Search runewords by name, rune, modifier, or base item, and narrow results with scope and socket filters.',
           features: [
             'Instant search by name, rune, contiguous rune sequence (e.g. jahithber), or modifier',
-            'Offline database',
-            'Direct drill-down into dedicated runeword detail views',
+            'Search by base item with quick scope (!b, !n, !s, !r) and socket (2os–6os) filters',
+            'Click to view item details',
           ],
         ),
         ProjectSlide(
           imageSrc: 'images/cains-codex-screenshots/Screenshot-6.png',
           tag: 'SCREENSHOT 06 // DETAIL INSPECTOR',
-          title: 'Runeword Detail View',
-          description:
-              'Inspect dedicated runeword views showing eligible base items and providing the runeword attributes.',
+          title: 'Runeword Detail Screen',
+          description: 'View runeword attributes and eligible base items.',
           features: [
-            'Clear runeword detail layout',
             'Socket-by-socket owned, cubed, and missing rune recipe breakdown',
             'Provides the runeword attributes and socket base types',
           ],
@@ -218,11 +215,11 @@ abstract final class SiteContent {
         ProjectSlide(
           imageSrc: 'images/cains-codex-screenshots/Screenshot-7.png',
           tag: 'SCREENSHOT 07 // THEMES & ERGONOMICS',
-          title: 'Codex & Classic Themes + Shortcuts Guide',
-          description: 'Switch between Codex and Classic themes, customize shortcuts, and open the in-app guide.',
+          title: 'Adjust App Settings',
+          description: 'Switch between Codex and Classic themes, customize shortcuts, and view the in-app guide.',
           features: [
             'Selectable Codex (dark charcoal/ember) & Classic (procedural granite bevel) themes',
-            'Responsive navigation layout that adapts cleanly to any window size',
+            'Responsive navigation layout, adapting to any window size',
             'Customizable keyboard shortcuts & in-app guide (F1, Ctrl + /)',
           ],
         ),
