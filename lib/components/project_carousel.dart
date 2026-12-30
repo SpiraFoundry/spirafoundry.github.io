@@ -28,6 +28,8 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
   int currentIndex = 0;
   int? _pendingTargetIndex;
   Timer? _pendingTimer;
+  bool _lightboxOpen = false;
+  void Function()? _disposeLightboxListeners;
 
   ProjectEntry get _project => SiteContent.projects.firstWhere(
     (entry) => entry.slug == component.projectSlug,
@@ -41,6 +43,7 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
     super.didUpdateComponent(oldComponent);
     if (oldComponent.projectSlug != component.projectSlug) {
       _clearPendingTarget();
+      _closeLightbox(updateState: false);
       currentIndex = 0;
       scrollCarouselToIndex(_trackId, 0, smooth: false);
     }
@@ -49,6 +52,7 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
   @override
   void dispose() {
     _pendingTimer?.cancel();
+    _closeLightbox(updateState: false);
     super.dispose();
   }
 
@@ -56,6 +60,44 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
     _pendingTimer?.cancel();
     _pendingTimer = null;
     _pendingTargetIndex = null;
+  }
+
+  void _openLightbox(int index) {
+    if (!isMobileViewport()) return;
+
+    final slides = _project.slides;
+    if (index < 0 || index >= slides.length || slides[index].imageSrc == null) {
+      return;
+    }
+
+    _clearPendingTarget();
+    setBodyScrollLocked(true);
+    _disposeLightboxListeners?.call();
+    _disposeLightboxListeners = listenLightboxDismiss(
+      onEscape: () => _closeLightbox(),
+      onExitMobile: () => _closeLightbox(),
+    );
+
+    setState(() {
+      currentIndex = index;
+      _lightboxOpen = true;
+    });
+  }
+
+  void _closeLightbox({bool updateState = true}) {
+    _disposeLightboxListeners?.call();
+    _disposeLightboxListeners = null;
+
+    if (!_lightboxOpen) return;
+
+    setBodyScrollLocked(false);
+    if (updateState && mounted) {
+      setState(() {
+        _lightboxOpen = false;
+      });
+    } else {
+      _lightboxOpen = false;
+    }
   }
 
   void _goTo(int index, int total) {
@@ -158,6 +200,9 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
                           'draggable': 'false',
                           if (i > 0) 'loading': 'lazy',
                         },
+                        events: {
+                          'click': (_) => _openLightbox(i),
+                        },
                       )
                     else
                       div(classes: 'carousel-placeholder', [
@@ -178,6 +223,14 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
                 ),
             ],
           ),
+
+          if (slide.imageSrc != null)
+            button(
+              classes: 'carousel-expand-btn',
+              attributes: const {'type': 'button', 'aria-label': 'View screenshot fullscreen'},
+              onClick: () => _openLightbox(safeIndex),
+              [const MaterialIcon('open_in_full', size: 18)],
+            ),
 
           if (slides.length > 1) ...[
             button(
@@ -249,6 +302,44 @@ class _ProjectCarouselState extends State<ProjectCarousel> {
                 ]),
             ]),
         ]),
+
+        if (_lightboxOpen && slide.imageSrc != null)
+          div(
+            classes: 'carousel-lightbox',
+            attributes: {
+              'role': 'dialog',
+              'aria-modal': 'true',
+              'aria-label': '${_project.name}: ${slide.title}',
+            },
+            [
+              div(
+                classes: 'carousel-lightbox__backdrop',
+                attributes: const {'aria-hidden': 'true'},
+                events: {'click': (_) => _closeLightbox()},
+                [],
+              ),
+              div(classes: 'carousel-lightbox__topbar', [
+                if (slides.length > 1)
+                  span(classes: 'carousel-lightbox__counter t-label-sm', [
+                    .text('$slideNum / $totalNum'),
+                  ])
+                else
+                  span([]),
+                button(
+                  classes: 'carousel-lightbox__close',
+                  attributes: const {'type': 'button', 'aria-label': 'Close fullscreen image'},
+                  onClick: () => _closeLightbox(),
+                  [const MaterialIcon('close', size: 22)],
+                ),
+              ]),
+              img(
+                src: slide.imageSrc!,
+                alt: '${_project.name}: ${slide.title}',
+                classes: 'carousel-lightbox__img',
+                attributes: const {'draggable': 'false'},
+              ),
+            ],
+          ),
       ],
     );
   }
