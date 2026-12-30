@@ -60,7 +60,7 @@ jobs:
           jaspr build --dart-define=BASE_HREF="$BASE_HREF"
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/jaspr
 
